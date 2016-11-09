@@ -11,6 +11,7 @@
 
 server:
    port: 8888
+   contextPath: /oar-config-server
 spring:
   profiles:
     active: native
