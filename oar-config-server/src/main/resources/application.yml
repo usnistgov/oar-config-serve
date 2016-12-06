@@ -1,17 +1,8 @@
-#
-#   This is the configuration service config.
-#
-#
-
-
-
-####
-#Classpath and file-based solution
-####
-
 server:
    port: 8888
 spring:
+  application:
+    name: oar-config-server
   profiles:
     active: native
   cloud:
@@ -19,3 +10,11 @@ spring:
        server:
            native:
               searchLocations: classpath:config/,classpath:config/oar-dist-service
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+        defaultZone: http://localhost:8761/eureka/
