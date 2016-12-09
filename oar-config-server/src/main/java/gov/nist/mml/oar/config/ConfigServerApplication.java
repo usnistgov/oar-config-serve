@@ -12,16 +12,16 @@ import org.springframework.context.annotation.Configuration;
 
 
 @EnableAutoConfiguration
-@EnableConfigServer 
+@EnableConfigServer
 @RefreshScope
 @EnableEurekaClient
 public class ConfigServerApplication {
 
-	private static Logger log = LoggerFactory.getLogger(ConfigServerApplication.class);
+  private static Logger log = LoggerFactory.getLogger(ConfigServerApplication.class);
 
-	public static void main(String[] args) {
-    	log.info("########## Starting config server ########");
-		SpringApplication.run(ConfigServerApplication.class, args);
-	}
+  public static void main(String[] args) {
+    log.info("########## Starting config server ########");
+    SpringApplication.run(ConfigServerApplication.class, args);
+  }
 
 }
