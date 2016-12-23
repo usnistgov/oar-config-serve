@@ -12,6 +12,7 @@ Each of the module is a maven based java project. To build
 `mvn clean install`
 
 ## Layout
+```
 oar-config/                    							--> main folder
 	oar-config-server/		   							--> folder of the configuration server module
   		src/											--> application sources folder
@@ -35,6 +36,7 @@ oar-config/                    							--> main folder
    			/test/resources/							--> unit and integration test resources 
    		pom.xml 										--> maven pom file
 			
+```
 ## Contributing
 
 1. Fork it!
