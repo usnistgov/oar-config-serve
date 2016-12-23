@@ -11,7 +11,7 @@
  * 
  * @author:Harold Affo (Prometheus Computing, LLC)
  */
-package gov.nist.mml.oar.config;
+package gov.nist.oar.config;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
