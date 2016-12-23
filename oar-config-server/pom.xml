@@ -5,7 +5,7 @@
 	<artifactId>oar-config-server</artifactId>
 	<name>oar-config-server</name>
 	<description>OAR config server</description>
-	<groupId>gov.nist.mml.oar</groupId>
+	<groupId>gov.nist.oar</groupId>
 	<version>1.0.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 
