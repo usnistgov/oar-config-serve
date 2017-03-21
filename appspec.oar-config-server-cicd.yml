@@ -1,0 +1,15 @@
+version: 0.0
+
+os: linux
+# 1) Copy all the build files to the sdp html folder
+files:
+  - source:  oar-config-server/target/oar-config-server.jar
+    destination: /home/ubuntu/oar-docker/config-server/
+    
+hooks:
+ BeforeInstall:
+   - location:  oar-config-server/scripts/beforecicd.sh
+     runas: root
+ AfterInstall:
+   - location:  oar-config-server/scripts/aftercicd.sh
+     runas: root
