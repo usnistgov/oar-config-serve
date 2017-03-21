@@ -3,13 +3,13 @@ version: 0.0
 os: linux
 # 1) Copy all the build files to the sdp html folder
 files:
-  - source: discovery-server/target/discovery-server.jar
+  - source:  oar-discovery-server/target/discovery-server.jar
     destination: /home/ubuntu/oar-docker/discovery-server/
     
 hooks:
  BeforeInstall:
-   - location: discovery-server/scripts/beforecicd.sh
+   - location:  oar-discovery-server/scripts/beforecicd.sh
      runas: root
  AfterInstall:
-   - location: discovery-server/scripts/aftercicd.sh
+   - location:  oar-discovery-server/scripts/aftercicd.sh
      runas: root
