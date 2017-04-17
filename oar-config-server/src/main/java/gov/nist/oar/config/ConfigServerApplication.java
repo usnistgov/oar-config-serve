@@ -22,19 +22,27 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 
 /**
  * This is the Application Config class responsible of starting the spring-boot application
  *
  */
+@Configuration
 @EnableAutoConfiguration
 @EnableConfigServer
 @RefreshScope
 @EnableEurekaClient
+@RestController
 public class ConfigServerApplication {
 
   private static Logger log = LoggerFactory.getLogger(ConfigServerApplication.class);
+
+  public static final String CONTENT = "Welcome to the OAR config server";
 
   /**
    * Main runner of the spring-boot class 
@@ -45,5 +53,13 @@ public class ConfigServerApplication {
     log.info("########## Starting config server ########");
     SpringApplication.run(ConfigServerApplication.class, args);
   }
+  
+
+  @RequestMapping("/")
+  public ResponseEntity<String> index() {
+    log.info("Loading index page");
+    return new ResponseEntity<>(CONTENT, HttpStatus.OK);
+  }
+  
 
 }
