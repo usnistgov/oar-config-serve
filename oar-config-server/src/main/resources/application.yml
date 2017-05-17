@@ -17,14 +17,6 @@ spring:
        server:
            native:
               searchLocations: classpath:config/,classpath:config/oar-dist-service
-eureka:
-  instance:
-    preferIpAddress: true
-  client:
-    registerWithEureka: true
-    fetchRegistry: true
-    serviceUrl:
-        defaultZone: http://localhost:8085/eureka/
         
 logging:
   path: /var/log/config-server/
