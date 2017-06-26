@@ -7,4 +7,4 @@ if [[ $(sudo docker images config-server -aq) ]]; then
    sudo docker rmi -f $(sudo docker images config-server -aq)
 fi
 
-sudo docker-compose up -d --build
+sudo docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
