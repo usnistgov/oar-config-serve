@@ -9,36 +9,59 @@ The repository is composed of two modules:
 - oar-discovery-server
 ```
 
+Currently, the discovery service is not being used by the OAR system.  
+
 ## Installation
 Each of the module is a maven based java project. To build 
 `mvn clean install`
 
 ## Layout
 ```
-oar-config/                    							--> main folder
-	oar-config-server/		   							--> folder of the configuration server module
-  		src/											--> application sources folder
-  			/main/java/             			    	--> java classes 
-    		/main/resources/							--> resources folder
-    			config  								--> configuration files folder
-    				oar-dist-service 					--> configuration files folder of the distribution service 
-  						oar-dist-service-dev.yml		--> distribution service development environment configuration file
-  						oar-dist-service-prod.yml		--> distribution service production environment configuration file
-    					oar-dist-service.yml			--> distribution service default environment configuration file
-      			application.yml							--> configuration file of the oar-config-server module
-  			/test/java/             			    	--> unit and integration test classes 
-   			/test/resources/							--> unit and integration test resources 
-    	pom.xml 										--> maven pom file
-	oar-discovery-server/		   						--> folder of the discovery server module
-  		src/											--> application sources folder
-  			/main/java/             			    	--> java classes 
-    		/main/resources/							--> resources folder
-      			application.yml							--> configuration file of the oar-discovery-server module
-  			/test/java/             			    	--> unit and integration test classes 
-   			/test/resources/							--> unit and integration test resources 
-   		pom.xml 										--> maven pom file
+README.md                   --> this file
+oar-config/                 --> main folder
+  oar-config-server/        --> folder of the configuration server module
+    README.md               --> Info on using the configuration service
+    src/                    --> application sources folder
+      main/java/            --> java classes 
+      main/resources/       --> resources folder
+        config              --> configuration files folder
+          oar-dist-service  --> configuration files for the distribution service
+          oar-rmm           --> configuration files for the RMM service
+      test/java/            --> unit and integration test classes 
+      test/resources/       --> unit and integration test resources
+    scripts                 --> deployment scripts 
+    pom.xml                 --> maven pom file
+oar-discovery-server/       --> folder of the discovery server module
+    src/                    --> application sources folder
+      main/java/            --> java classes 
+      main/resources/       --> resources folder
+      test/java/            --> unit and integration test classes 
+      test/resources/       --> unit and integration test resources 
+    pom.xml                 --> maven pom file
 			
 ```
+
+## About the Services
+
+### The Configuration Service (oar-config-server)
+
+This application is a trivial implementation of the Java Spring
+Configuration Web Service.  Its purpose is to deliver configuration data
+to a variety of applications:  an application upon start up can
+contact the service, providing its name and the desired
+version/profile of the configuration data, and the service will return
+the corresponding name-value configuration data.  The named profiles
+supported for each application include:
+
+* **prod** -- intended for the _production_ platform
+* **test** -- intended for the _test_ version of the service
+* **dev**  -- intended for the _development_ platform
+
+See [oar-config-server/README.md](oar-config-server/README.md) for a 
+description of the service API and how to load additional configuration data.
+The currently available configuration data is found under
+[oar-config-server/src/main/resources/config](oar-config-server/src/main/resources/config).
+
 ## Contributing
 
 1. Fork it!
