@@ -91,7 +91,7 @@ Thus, to add configuration data for a new application called **myapp**:
 
 1. Create a directory named after the application (`myapp`, i.e. the name
 that the application will refer to itself as) under the
-[src/main/resources/config](src/main/resources/config directory).
+[src/main/resources/config directory](src/main/resources/config).
 2. In that new app directory, create a default config file called
 `myapp.yml`.
 3. In the same directory, create profile config files called

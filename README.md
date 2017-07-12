@@ -17,8 +17,8 @@ Each of the module is a maven based java project. To build
 
 ## Layout
 ```
-README.md                   --> this file
 oar-config/                 --> main folder
+  README.md                 --> this file
   oar-config-server/        --> folder of the configuration server module
     README.md               --> Info on using the configuration service
     src/                    --> application sources folder
@@ -31,7 +31,7 @@ oar-config/                 --> main folder
       test/resources/       --> unit and integration test resources
     scripts                 --> deployment scripts 
     pom.xml                 --> maven pom file
-oar-discovery-server/       --> folder of the discovery server module
+  oar-discovery-server/       --> folder of the discovery server module
     src/                    --> application sources folder
       main/java/            --> java classes 
       main/resources/       --> resources folder
