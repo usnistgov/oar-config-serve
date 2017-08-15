@@ -27,6 +27,7 @@ oar-config/                 --> main folder
         config              --> configuration files folder
           oar-dist-service  --> configuration files for the distribution service
           oar-rmm           --> configuration files for the RMM service
+	  oar-uri           --> configuration files for sdp/pdr or any other applications 
       test/java/            --> unit and integration test classes 
       test/resources/       --> unit and integration test resources
     scripts                 --> deployment scripts 
