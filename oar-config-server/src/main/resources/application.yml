@@ -17,7 +17,7 @@ spring:
      config:
        server:
            native:
-              searchLocations: classpath:config/,classpath:config/oar-dist-service,classpath:config/oar-rmm
+              searchLocations: classpath:config/,classpath:config/oar-dist-service,classpath:config/oar-rmm,classpath:config/oar-uri
         
 logging:
   path: /var/log/config-server/
