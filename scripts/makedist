@@ -61,13 +61,15 @@ mkdir -p $distdir
 # set the current version.  This will inject the version into the code, if 
 # needed.
 #
-$PAKCAGE_DIR/scripts/setversion.sh
+$PACKAGE_DIR/scripts/setversion.sh
 [ -n "$PACKAGE_NAME" ] || PACKAGE_NAME=`cat VERSION | awk '{print $1}'`
 version=`cat VERSION | awk '{print $2}'`
 vers4fn=`echo $version | sed -re 's#[/\s]+#_#g'`
 
 for comp in $MAKEDIST; do
 
+    targetdir=$PACKAGE_DIR/$comp/target
+    
     # ENTER BUILD COMMANDS HERE
     #
     # The build products should be written into the "dist" directory
