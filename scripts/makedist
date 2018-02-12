@@ -7,7 +7,7 @@ prog=`basename $0`
 execdir=`dirname $0`
 [ "$execdir" = "" -o "$execdir" = "." ] && execdir=$PWD
 PACKAGE_DIR=`(cd $execdir/.. > /dev/null 2>&1; pwd)`
-distdir=$PACKAGE_DIR/dist
+DIST_DIR=$PACKAGE_DIR/dist
 
 # Update this list with the names of the individual component names
 # 
@@ -49,6 +49,7 @@ done
 
 true ${DIST_DIR:=$SOURCE_DIR/dist}
 
+
 java_version=`javac -version 2>&1 | awk '{print $2}'`
 java_major_version=`echo $java_version | sed -re 's/^[0-9]+\.//' -e 's/[\.\-\_].*//'`
 [ "$java_major_version" -ge 8 ] || {
@@ -56,7 +57,7 @@ java_major_version=`echo $java_version | sed -re 's/^[0-9]+\.//' -e 's/[\.\-\_].
     false
 }
 
-mkdir -p $distdir
+mkdir -p $DIST_DIR
 
 # set the current version.  This will inject the version into the code, if 
 # needed.
@@ -68,22 +69,27 @@ vers4fn=`echo $version | sed -re 's#[/\s]+#_#g'`
 
 for comp in $MAKEDIST; do
 
-    targetdir=$PACKAGE_DIR/$comp/target
+    compdir=$PACKAGE_DIR/$comp
+    targetdir=$compdir/target
+    pushd $compdir 1> /dev/null
     
     # ENTER BUILD COMMANDS HERE
     #
     # The build products should be written into the "dist" directory
-    (cd $comp && mvn clean package)
+    mvn clean package
 
     # ENTER COMMANDS for creating the dependency file(s)
     #
     # A dependency file should be called DISTNAME-${version}_dep.json
-    mkdir -p $distdir
+    mvn dependency:tree -DoutputType=dot -DoutputFile=$targetdir/deptree.dot
+    $PACKAGE_DIR/scripts/record_deps.py $comp $version \
+                                 > $DIST_DIR/${comp}-${vers4fn}_dep.json
 
     # ENTER COMMANDS for bundling (or renaming) the distribution, if needed
     #
     # A distribution file should be called DISTNAME-${version}.DISTEXT
     #
-    cp $targetdir/${comp}.jar $distdir/${comp}-$vers4fn.jar
+    cp $targetdir/${comp}.jar $DIST_DIR/${comp}-$vers4fn.jar
 
+    popd 1> /dev/null
 done
