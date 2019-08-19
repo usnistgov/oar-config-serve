@@ -8,7 +8,7 @@ apps/sdp/html/libs
 apps/sdp/html/pdr
 apps/sdp/html/css
 apps/sdp/html/assets
-
+oar-config-server/target/*
 # Compiled files
 *.py[co]
 *.a
