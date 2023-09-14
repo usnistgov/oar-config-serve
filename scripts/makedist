@@ -65,7 +65,7 @@ mkdir -p $DIST_DIR
 $PACKAGE_DIR/scripts/setversion.sh
 [ -n "$PACKAGE_NAME" ] || PACKAGE_NAME=`cat VERSION | awk '{print $1}'`
 version=`cat VERSION | awk '{print $2}'`
-vers4fn=`echo $version | sed -re 's#[/\s]+#_#g'`
+vers4fn=`echo $version | sed -re 's#[ /\t]+#_#g'`
 
 for comp in $MAKEDIST; do
 
