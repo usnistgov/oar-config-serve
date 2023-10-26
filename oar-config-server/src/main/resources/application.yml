@@ -17,7 +17,7 @@ spring:
      config:
        server:
            native:
-              searchLocations: classpath:config/,classpath:config/oar-customization-service,classpath:config/oar-dist-service,classpath:config/oar-rmm,classpath:config/oar-metrics,classpath:config/oar-uri,classpath:config/oar-uri-internal,classpath:config/pdr-publish,classpath:config/pdr-lps,classpath:config/pdr-lps-publish,classpath:config/rmm-ingest,classpath:config/pdr-health,classpath:config/pdr-resolve,classpath:config/ready,classpath:config/ready,classpath:config/pdr-rpa-request,classpath:config/pdr-rpa-approve,classpath:config/oar-auth-api
+              searchLocations: classpath:config/,classpath:config/oar-customization-service,classpath:config/oar-dist-service,classpath:config/oar-rmm,classpath:config/oar-metrics,classpath:config/oar-uri,classpath:config/oar-uri-internal,classpath:config/pdr-publish,classpath:config/pdr-lps,classpath:config/pdr-lps-publish,classpath:config/rmm-ingest,classpath:config/pdr-health,classpath:config/pdr-resolve,classpath:config/ready,classpath:config/ready,classpath:config/pdr-rpa-request,classpath:config/pdr-rpa-approve,classpath:config/pdr-auth
         
 logging:
   path: /tmp/log/config-server/
