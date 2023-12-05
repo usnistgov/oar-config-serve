@@ -1,23 +1,20 @@
-FROM maven:3.5-jdk-8-alpine
+FROM eclipse-temurin:8-jdk-focal 
 
-RUN  apk update && apk upgrade && apk add netcat-openbsd zip git less \
-                                          gnupg shadow python nss
+RUN mkdir -p /usr/share/man/man1
+RUN apt-get update && apt-get install -y netcat-openbsd zip git less \
+                                            ca-certificates python3 curl maven gnupg
+RUN cd /usr/bin && ln -s python3 python
 
-# ARG gosu_arch=
-# ENV GOSU_ARCH $gosu_arch
-# ENV GOSU_VERSION 1.10
-# RUN set -ex; [ -n "$GOSU_ARCH" ] || arch=$(uname -r | awk -F- '{print $NF}'); \
-#     wget -O /usr/local/bin/gosu \
-#    "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$GOSU_ARCH"; \
-#     wget -O /usr/local/bin/gosu.asc \
-# "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$GOSU_ARCH.asc";\
-#     export GNUPGHOME="$(mktemp -d)"; \
-#     gpg --keyserver ha.pool.sks-keyservers.net \
-#          --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \
-#     gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \
-#     sleep 1; rm -r /usr/local/bin/gosu.asc "$GNUPGHOME" || true; \
-#     chmod +x /usr/local/bin/gosu; \
-#     gosu nobody true
+COPY cacerts/README.md cacerts/*.crt /usr/local/share/ca-certificates/
+RUN update-ca-certificates
+RUN java_certs=$JAVA_HOME/jre/lib/security/cacerts; \
+    add_certs=`ls /usr/local/share/ca-certificates/*.crt` && \
+    for crt in $add_certs; do \
+        name=`basename -s .crt $crt`; \
+        echo -n ${name}: " "; \
+        keytool -import -keystore $java_certs -trustcacerts -file $crt \
+                -storepass changeit -alias $name -noprompt; \
+    done;
 
 # Create the user that build/test operations should run as.  Normally,
 # this is set to match identity information of the host user that is
@@ -35,7 +32,6 @@ RUN mkdir /home/$devuser/.m2
 
 VOLUME /app/dev
 VOLUME /app/dist
-RUN mkdir -p /app/dev /app/dist
 COPY settings.xml /app/mvn-user-settings.xml
 COPY settings.xml /home/$devuser/.m2/settings.xml
 RUN chown $devuser:$devuser /home/$devuser/.m2/settings.xml && \
@@ -43,8 +39,10 @@ RUN chown $devuser:$devuser /home/$devuser/.m2/settings.xml && \
 COPY entrypoint.sh /app/entrypoint.sh
 RUN chmod a+rx /app/entrypoint.sh
 
+ENV S3MOCK_JAVA_OPTS -XX:+UseContainerSupport 
 WORKDIR /app/dev
 USER $devuser
+
 ENTRYPOINT [ "/app/entrypoint.sh" ]
 
 
