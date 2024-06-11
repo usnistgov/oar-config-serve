@@ -9,7 +9,7 @@ RUN cd /usr/bin && ln -s python3 python
 
 COPY cacerts/README.md cacerts/*.crt /usr/local/share/ca-certificates/
 RUN update-ca-certificates
-RUN java_certs=$JAVA_HOME/jre/lib/security/cacerts; \
+RUN java_certs=$JAVA_HOME/lib/security/cacerts; \
     add_certs=`ls /usr/local/share/ca-certificates/*.crt 2>/dev/null ||true` && \
     for crt in $add_certs; do \
         name=`basename -s .crt $crt`; \

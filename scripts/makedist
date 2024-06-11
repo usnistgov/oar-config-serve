@@ -88,7 +88,7 @@ for comp in $MAKEDIST; do
     #
     # A distribution file should be called DISTNAME-${version}.DISTEXT
     #
-    cp $targetdir/${comp}.jar $DIST_DIR/${comp}-$vers4fn.jar
+    cp $targetdir/${comp}*.jar $DIST_DIR/${comp}-$vers4fn.jar
 
     popd 1> /dev/null
 done
