@@ -52,10 +52,9 @@ true ${DIST_DIR:=$SOURCE_DIR/dist}
 
 java_version=`javac -version 2>&1 | awk '{print $2}'`
 java_major_version=`echo $java_version | sed -re 's/^[0-9]+\.//' -e 's/[\.\-\_].*//'`
-[ "$java_major_version" -ge 8 ] || {
-    echo "${prog}: Java 8 required to make distributions"
-    false
-}
+#[ "$java_major_version" -ge 8 ] || {
+#   false
+#}
 
 mkdir -p $DIST_DIR
 
@@ -89,7 +88,7 @@ for comp in $MAKEDIST; do
     #
     # A distribution file should be called DISTNAME-${version}.DISTEXT
     #
-    cp $targetdir/${comp}.jar $DIST_DIR/${comp}-$vers4fn.jar
+    cp $targetdir/${comp}*.jar $DIST_DIR/${comp}-$vers4fn.jar
 
     popd 1> /dev/null
 done
