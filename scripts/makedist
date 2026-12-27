@@ -11,8 +11,7 @@ DIST_DIR=$PACKAGE_DIR/dist
 
 # Update this list with the names of the individual component names
 # 
-DISTNAMES="oar-config-server oar-discovery-server"
-
+DISTNAMES="oar-config-server"
 # handle command line options
 MAKEDIST=
 while [ "$1" != "" ]; do 
@@ -47,8 +46,9 @@ while [ "$1" != "" ]; do
 done
 [ -n "$MAKEDIST" ] || MAKEDIST=$DISTNAMES
 
+local -A COMPDIR
+COMPDIR['oar-config-server']=$PACKAGE_DIR/java/config-server
 true ${DIST_DIR:=$SOURCE_DIR/dist}
-
 
 java_version=`javac -version 2>&1 | awk '{print $2}'`
 java_major_version=`echo $java_version | sed -re 's/^[0-9]+\.//' -e 's/[\.\-\_].*//'`
@@ -68,7 +68,12 @@ vers4fn=`echo $version | sed -re 's#[ /\t]+#_#g'`
 
 for comp in $MAKEDIST; do
 
-    compdir=$PACKAGE_DIR/$comp
+    compdir=$COMPDIR[$comp]
+    [ -n "$compdir" ] || compdir=$PACKAGE_DIR/$comp
+    [ -d "$compdir" ] || {
+        echo ${prog}: ${comp}: unrecognized component
+        false
+    }
     targetdir=$compdir/target
     pushd $compdir 1> /dev/null
     
