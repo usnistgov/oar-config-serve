@@ -10,7 +10,9 @@ a distributed OAR system application.
 
 ### Software Components and Tools
 
-  * `oar-config-server` -- a web service for serving configuration data
+  * `oar-config-server` -- a web service for serving configuration data.  Note that
+    unlike this repository's predecessor, no actual configuration data is stored
+    with the software.
 
 ### Repository Organization
 
@@ -23,7 +25,7 @@ docker/            --> Docker containers for building this package and running t
 README.md          --> this file
 ```
 
-## Prerequites and Building Overview
+## Prerequisites and Building Overview
 
 See the individual software component `README.md` files for details on prerequisites
 and building in the respective source directories.
