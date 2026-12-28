@@ -6,4 +6,5 @@
 # The sequence matters: later patterns take precedence.
 
 # FILES  OWNERS
-*        @usnistgov/opensource-team
+*        raymond.plane@nist.gov gretchen.greene@nist.gov deoyani.nandrekarheinis@nist.gov
+
