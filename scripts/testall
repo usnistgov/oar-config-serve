@@ -1,0 +1,39 @@
+#! /bin/bash
+#
+# testall:  run all package tests
+#
+set -e
+prog=`basename $0`
+execdir=`dirname $0`
+[ "$execdir" = "" -o "$execdir" = "." ] && execdir=$PWD
+PACKAGE_DIR=`(cd $execdir/.. > /dev/null 2>&1; pwd)`
+
+# Update this list with the names of the individual component names
+# 
+DISTNAMES="oar-config-server"
+local -A COMPDIR
+COMPDIR['oar-config-server']=$PACKAGE_DIR/java/config-server
+
+# handle command line options
+TESTDIST="$@"
+[ -n "$TESTDIST" ] || TESTDIST=$DISTNAMES
+
+$PACKAGE_DIR/scripts/setversion.sh
+failed=
+for comp in $TESTDIST; do
+
+    compdir=$COMPDIR[$comp]
+    [ -n "$compdir" ] || compdir=$PACKAGE_DIR/$comp
+    [ -d "$compdir" ] || {
+        echo ${prog}: ${comp}: unrecognized component
+        false
+    }
+
+    (cd $comp && mvn test) || failed="$failed $comp"
+
+done
+
+[ -z "$failed" ] || {
+    echo "Some tests failed in components: $failed"
+    false
+}
